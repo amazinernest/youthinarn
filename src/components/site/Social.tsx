@@ -13,7 +13,7 @@ export function Social({ s, className = '' }: { s: Settings; className?: string 
     <ul className={`flex gap-2 ${className}`}>
       {links.map((k) => (
         <li key={k}>
-          <a href={s[k]} target="_blank" rel="noopener noreferrer" aria-label={`YARN on ${k === 'x' ? 'X' : k[0].toUpperCase() + k.slice(1)}`} className="grid h-10 w-10 place-items-center rounded-sm bg-white/[0.07] ring-1 ring-white/12 transition-colors hover:bg-signal hover:text-ink">
+          <a href={s[k]} target="_blank" rel="noopener noreferrer" aria-label={`YARN on ${k === 'x' ? 'X' : k[0].toUpperCase() + k.slice(1)}`} className="grid h-10 w-10 place-items-center rounded-full ring-1 ring-white/25 transition-colors hover:bg-maize hover:text-ink hover:ring-maize">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">{ICONS[k]}</svg>
           </a>
         </li>

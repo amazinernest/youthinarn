@@ -1,47 +1,46 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
 import { JsonLd, breadcrumbLd } from './JsonLd';
 
 type Props = {
-  tag: string;
+  kicker?: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   crumbs: { name: string; path: string }[];
   image?: string;
+  imageAlt?: string;
   children?: React.ReactNode;
 };
 
-/** Interior page header. With an image it becomes a dark photo banner. */
-export function PageHero({ tag, title, intro, crumbs, image, children }: Props) {
+/** Interior page header: breadcrumb, title and intro on the left, an arched photo on the right when given. */
+export function PageHero({ kicker, title, intro, crumbs, image, imageAlt = '', children }: Props) {
   const all = [{ name: 'Home', path: '/' }, ...crumbs];
-  const dark = Boolean(image);
   return (
-    <section className={`relative overflow-hidden ${dark ? 'on-dark bg-ink' : 'bg-paper'}`} data-header-theme={dark ? 'dark' : 'light'}>
-      {image && (
-        <>
-          <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" data-parallax="0.12" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/35" aria-hidden="true" />
-        </>
-      )}
-      <div className={`container-x relative pt-[calc(var(--header-h)+3.5rem)] md:pt-[calc(var(--header-h)+5rem)] ${dark ? 'pb-16 md:pb-24' : 'pb-12 md:pb-16'}`}>
-        <nav aria-label="Breadcrumb">
-          <ol className={`flex flex-wrap items-center gap-1.5 text-[0.8125rem] ${dark ? 'text-white/70' : 'text-slate'}`}>
-            {all.map((c, i) => (
-              <li key={c.path} className="flex items-center gap-1.5">
-                {i < all.length - 1 ? <Link href={c.path} className="link-u inline-block py-2">{c.name}</Link> : <span aria-current="page" className={dark ? 'text-white' : 'text-ink'}>{c.name}</span>}
-                {i < all.length - 1 && <ChevronRight size={13} aria-hidden="true" />}
-              </li>
-            ))}
-          </ol>
-        </nav>
-        <div className={dark ? 'mt-16 md:mt-28' : 'mt-10'}>
-          <span className={`tag hero-fade ${dark ? 'tag-dark tag-dot' : 'tag-dot tag-light-dot'}`} style={{ ['--d' as string]: '0.05s' }}>{tag}</span>
-          <h1 className={`title-in mt-6 max-w-[20ch] text-h1 ${dark ? 'text-white' : ''}`}>{title}</h1>
-          {intro && <div className={`hero-fade mt-7 max-w-2xl text-lead ${dark ? 'text-white/80' : 'text-slate'}`} style={{ ['--d' as string]: '0.25s' }}>{intro}</div>}
+    <section className="relative overflow-hidden bg-paper" data-header-theme="light">
+      <div className={`container-x grid gap-10 pt-8 md:pt-14 ${image ? 'pb-12 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16' : 'pb-10 md:pb-14'}`}>
+        <div className="max-w-3xl">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-2 text-[0.9rem] text-slate">
+              {all.map((c, i) => (
+                <li key={c.path} className="flex items-center gap-2">
+                  {i < all.length - 1 ? <Link href={c.path} className="link-u">{c.name}</Link> : <span aria-current="page" className="text-ink">{c.name}</span>}
+                  {i < all.length - 1 && <span aria-hidden="true" className="text-mist">/</span>}
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {kicker && <p className="kicker mt-10">{kicker}</p>}
+          <h1 className={`${kicker ? 'mt-3' : 'mt-10'} text-h1`}>{title}</h1>
+          {intro && <div className="mt-6 max-w-2xl text-lead text-slate">{intro}</div>}
+          {children}
         </div>
-        {children}
+        {image && (
+          <div className="arch relative mx-auto aspect-[4/5] w-full max-w-sm lg:mx-0 lg:ml-auto">
+            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1024px) 24rem, 80vw" className="object-cover" />
+          </div>
+        )}
       </div>
+      <div className="adire h-4 w-full" aria-hidden="true" />
       <JsonLd data={breadcrumbLd(all)} />
     </section>
   );

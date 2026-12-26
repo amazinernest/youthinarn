@@ -1,8 +1,8 @@
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { PageHero } from '@/components/site/PageHero';
-import { SectionTag } from '@/components/ui/SectionTag';
 import { ButtonLink } from '@/components/ui/Button';
+import { Seed } from '@/components/site/Seed';
 import { STRATEGIES, WHAT_WE_DO } from '@/lib/content/site';
 
 export const metadata: Metadata = { title: 'What we do', description: 'Fighting hunger, poverty and climate change by educating, connecting, elevating and supporting young farmers.', alternates: { canonical: '/what-we-do' } };
@@ -10,39 +10,37 @@ export const metadata: Metadata = { title: 'What we do', description: 'Fighting 
 export default function WhatWeDo() {
   return (
     <>
-      <PageHero tag="What we do" crumbs={[{ name: 'What we do', path: '/what-we-do' }]} image="/images/photos/educating.jpg"
-        title={<>Fighting hunger, poverty <span className="serif-accent text-signal">and climate change.</span></>}
+      <PageHero kicker="What we do" crumbs={[{ name: 'What we do', path: '/what-we-do' }]} image="/images/photos/educating.jpg" imageAlt="Participants at a YARN workshop"
+        title="Fighting hunger, poverty and climate change"
         intro="Our work rests on four simple verbs. Each one is built around young people and the farmers they work with." />
-      <section className="section-y bg-paper" data-header-theme="light">
-        <div className="container-x grid gap-24">
+      <section className="section-y bg-card" data-header-theme="light">
+        <div className="container-x grid gap-20">
           {WHAT_WE_DO.map((w, i) => (
             <article key={w.title} className={`grid items-center gap-10 md:grid-cols-2 md:gap-16 ${i % 2 ? 'md:[&>*:first-child]:order-2' : ''}`}>
-              <div className="media-frame aspect-[4/3]" data-mask-reveal><Image src={w.image} alt="" fill sizes="(min-width:768px) 46vw, 92vw" /></div>
+              <div className={`relative aspect-[4/3] overflow-hidden ${i % 2 ? 'rounded-[var(--radius-xl)]' : 'arch !aspect-[4/4.2] md:max-w-md'}`}><Image src={w.image} alt="" fill sizes="(min-width:768px) 46vw, 92vw" className="object-cover" /></div>
               <div>
-                <span className="num text-sm text-emerald" data-reveal>0{i + 1}</span>
-                <h2 className="mt-3 text-h2" data-split>{w.title}</h2>
-                <p className="mt-6 max-w-lg text-lead text-slate" data-reveal>{w.text}</p>
+                <h2 className="text-h2">{w.title}</h2>
+                <p className="mt-6 max-w-lg text-lead text-slate">{w.text}</p>
               </div>
             </article>
           ))}
         </div>
       </section>
-      <section className="on-dark section-y bg-ink" data-header-theme="dark">
+      <section className="section-y bg-paper" data-header-theme="light">
         <div className="container-x">
-          <SectionTag dark>How we deliver</SectionTag>
-          <h2 className="mt-6 max-w-[20ch] text-h2 text-white" data-split>Our pathway <span className="serif-accent text-signal">to impact.</span></h2>
-          <ol className="mt-14 divide-y divide-white/10 border-y border-white/10">
-            {STRATEGIES.map((st, i) => (
-              <li key={st.title} className="grid gap-4 py-8 md:grid-cols-[6rem_1fr_1.4fr] md:items-baseline" data-reveal>
-                <span className="num text-signal">0{i + 1}</span>
-                <h3 className="text-h3 text-white">{st.title}</h3>
-                <p className="text-white/75">{st.text}</p>
+          <p className="kicker">How we deliver</p>
+          <h2 className="mt-3 max-w-2xl text-h2">Our pathway to impact</h2>
+          <ul className="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+            {STRATEGIES.map((st) => (
+              <li key={st.title} className="flex gap-4 border-t border-rule pt-6">
+                <Seed className="mt-1.5 shrink-0 text-leaf" />
+                <div><h3 className="text-[1.3rem] font-semibold tracking-[-0.015em]">{st.title}</h3><p className="mt-2 text-slate">{st.text}</p></div>
               </li>
             ))}
-          </ol>
-          <div className="mt-12 flex flex-wrap gap-3" data-reveal>
-            <ButtonLink href="/projects" variant="signal">See the projects</ButtonLink>
-            <ButtonLink href="/get-involved" variant="ghost-dark">Work with us</ButtonLink>
+          </ul>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <ButtonLink href="/projects" variant="ink">See the projects</ButtonLink>
+            <ButtonLink href="/get-involved" variant="light">Work with us</ButtonLink>
           </div>
         </div>
       </section>

@@ -27,28 +27,28 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const share = encodeURIComponent(`${SITE.url}/blog/${p.slug}`);
   return (
     <article>
-      <header className="bg-paper pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+4.5rem)]" data-header-theme="light">
+      <header className="bg-paper pb-4 pt-8 md:pt-14" data-header-theme="light">
         <div className="container-narrow">
           <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-slate hover:text-ink"><ArrowLeft size={15} /> Blog and news</Link>
           <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-slate">
-            <span className="rounded-[3px] bg-paper-2 px-2 py-0.5 font-mono text-[0.6875rem] uppercase tracking-[0.06em] text-ink">{p.category}</span>
+            <span className="rounded-full bg-leaf-soft px-3 py-1 font-semibold text-leaf">{p.category}</span>
             <time dateTime={p.publishedAt?.toISOString()}>{formatDate(p.publishedAt)}</time>
             <span>{readingMinutes(p.body)} min read</span>
           </div>
-          <h1 className="title-in mt-5 text-[clamp(2.2rem,5vw,4rem)] leading-[1.04] tracking-[-0.04em]">{p.title}</h1>
-          <p className="mt-6 text-lead text-slate">{p.excerpt}</p>
+          <h1 className="mt-5 text-[clamp(2.2rem,5vw,3.8rem)] font-[700] leading-[1.04] tracking-[-0.03em]">{p.title}</h1>
+          <p className="serif mt-6 text-[1.35rem] leading-snug text-slate">{p.excerpt}</p>
           <p className="mt-6 text-sm">By <span className="font-medium">{p.authorName}</span></p>
         </div>
         {p.coverImage && (
-          <div className="container-x mt-12">
-            <div className="media-frame aspect-[21/9]"><Image src={mediaUrl(p.coverImage)} alt={p.coverAlt ?? ''} fill priority sizes="100vw" /></div>
+          <div className="mx-auto mt-12 max-w-[60rem] px-[var(--gutter)]">
+            <div className="media-frame aspect-[16/9] !rounded-[var(--radius-xl)]"><Image src={mediaUrl(p.coverImage)} alt={p.coverAlt ?? ''} fill priority sizes="100vw" /></div>
           </div>
         )}
       </header>
-      <div className="bg-paper py-14 md:py-20" data-header-theme="light">
+      <div className="bg-paper pb-16 pt-10 md:pb-24" data-header-theme="light">
         <div className="container-narrow">
           <Prose body={p.body} />
-          {p.externalUrl && <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex items-center gap-2 rounded-sm bg-card px-4 py-3 text-sm ring-1 ring-rule hover:bg-paper-2">Read the original publication <ArrowUpRight size={15} /></a>}
+          {p.externalUrl && <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex items-center gap-2 rounded-full bg-card px-5 py-3 font-semibold ring-1 ring-rule hover:bg-paper-2">Read the original publication <ArrowUpRight size={15} /></a>}
           <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-rule pt-6 text-sm">
             <span className="text-slate">Share:</span>
             <a className="link-u" href={`https://wa.me/?text=${encodeURIComponent(p.title)}%20${share}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -59,7 +59,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         </div>
       </div>
       {related.length > 0 && (
-        <section className="section-y-sm border-t border-rule bg-paper" data-header-theme="light">
+        <section className="section-y-sm bg-card" data-header-theme="light">
           <div className="container-x">
             <h2 className="text-h3">Keep reading</h2>
             <div className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{related.map((r) => <PostCard key={r.id} p={r} />)}</div>

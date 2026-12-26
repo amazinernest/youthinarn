@@ -32,7 +32,7 @@ export function Consent({ error }: { error?: string }) {
   return (
     <div>
       <label className="flex items-start gap-3 text-[0.875rem] leading-snug text-slate">
-        <input type="checkbox" name="consent" value="true" required className="mt-0.5 h-5 w-5 shrink-0 accent-emerald" aria-invalid={Boolean(error)} />
+        <input type="checkbox" name="consent" value="true" required className="mt-0.5 h-5 w-5 shrink-0 accent-navy" aria-invalid={Boolean(error)} />
         <span>
           I agree that YARN may keep these details and contact me about this message, as described in the{' '}
           <a href="/privacy" className="text-ink underline underline-offset-2">privacy notice</a>.

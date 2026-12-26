@@ -41,18 +41,18 @@ export function MessageForm({ defaultKind = 'CONTACT', title = 'Send us a messag
 
   if (state === 'done') {
     return (
-      <div className="rounded-sm bg-card p-8 ring-1 ring-rule md:p-12" role="status" aria-live="polite">
-        <div className="grid h-12 w-12 place-items-center rounded-sm bg-signal"><Check size={22} /></div>
+      <div className="rounded-[var(--radius-lg)] bg-paper p-8 md:p-12" role="status" aria-live="polite">
+        <div className="grid h-12 w-12 place-items-center rounded-full bg-maize"><Check size={22} /></div>
         <h2 className="mt-6 text-h3">Thank you. Your message has reached our team.</h2>
         <p className="mt-3 max-w-lg text-slate">We read every message and will reply by email. If you write again, please mention this reference:</p>
-        <p className="num mt-4 inline-block rounded-sm bg-paper px-4 py-2 text-lg">{ref}</p>
+        <p className="num mt-4 inline-block rounded-full bg-card px-4 py-2 text-lg font-semibold">{ref}</p>
         <div className="mt-8"><Button variant="light" onClick={() => { setState('idle'); startedAt.current = Date.now(); }}>Send another message</Button></div>
       </div>
     );
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative grid gap-6 rounded-sm bg-card p-6 ring-1 ring-rule md:p-10" aria-labelledby="msg-form-title">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative grid gap-6 rounded-[var(--radius-lg)] bg-paper p-6 md:p-10" aria-labelledby="msg-form-title">
       <h2 id="msg-form-title" className="text-h3">{title}</h2>
       <Honeypot />
       <div className="grid gap-6 sm:grid-cols-2">
@@ -71,7 +71,7 @@ export function MessageForm({ defaultKind = 'CONTACT', title = 'Send us a messag
         <Field name="message" label="Message" required error={errors.message} className="sm:col-span-2">{(p) => <textarea {...p} rows={5} className="field resize-y" />}</Field>
       </div>
       <Consent error={errors.consent} />
-      {state === 'error' && <p className="rounded-sm bg-[#fbe9e4] px-4 py-3 text-sm text-down" role="alert">{message}</p>}
+      {state === 'error' && <p className="rounded-[var(--radius-sm)] bg-[#fbe9e4] px-4 py-3 text-sm text-down" role="alert">{message}</p>}
       <div><Button type="submit" variant="ink" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send message'}</Button></div>
     </form>
   );
