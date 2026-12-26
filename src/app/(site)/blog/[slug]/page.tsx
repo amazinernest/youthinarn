@@ -27,17 +27,17 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const share = encodeURIComponent(`${SITE.url}/blog/${p.slug}`);
   return (
     <article>
-      <header className="bg-paper pb-4 pt-8 md:pt-14" data-header-theme="light">
+      <header className="on-dark bg-ink pb-16 pt-40 md:pt-48" data-header-theme="dark">
         <div className="container-narrow">
-          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-slate hover:text-ink"><ArrowLeft size={15} /> Blog and news</Link>
-          <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-slate">
-            <span className="rounded-full bg-leaf-soft px-3 py-1 font-semibold text-leaf">{p.category}</span>
+          <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-white/70 hover:text-white"><ArrowLeft size={15} /> Blog and news</Link>
+          <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-white/70">
+            <span className="rounded-full bg-brand px-3 py-1 font-semibold text-ink">{p.category}</span>
             <time dateTime={p.publishedAt?.toISOString()}>{formatDate(p.publishedAt)}</time>
             <span>{readingMinutes(p.body)} min read</span>
           </div>
-          <h1 className="mt-5 text-[clamp(2.2rem,5vw,3.8rem)] font-[700] leading-[1.04] tracking-[-0.03em]">{p.title}</h1>
-          <p className="serif mt-6 text-[1.35rem] leading-snug text-slate">{p.excerpt}</p>
-          <p className="mt-6 text-sm">By <span className="font-medium">{p.authorName}</span></p>
+          <h1 className="mt-5 text-[clamp(2.1rem,4.6vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-white">{p.title}</h1>
+          <p className="mt-6 text-lead text-white/75">{p.excerpt}</p>
+          <p className="mt-6 text-sm text-white/70">By <span className="font-semibold text-white">{p.authorName}</span></p>
         </div>
         {p.coverImage && (
           <div className="mx-auto mt-12 max-w-[60rem] px-[var(--gutter)]">
@@ -45,7 +45,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           </div>
         )}
       </header>
-      <div className="bg-paper pb-16 pt-10 md:pb-24" data-header-theme="light">
+      <div className="bg-white pb-16 pt-10 md:pb-24" data-header-theme="light">
         <div className="container-narrow">
           <Prose body={p.body} />
           {p.externalUrl && <a href={p.externalUrl} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex items-center gap-2 rounded-full bg-card px-5 py-3 font-semibold ring-1 ring-rule hover:bg-paper-2">Read the original publication <ArrowUpRight size={15} /></a>}

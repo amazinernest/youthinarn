@@ -159,3 +159,11 @@ export const MESSAGE_KINDS = {
   NEWSLETTER: 'Newsletter signup',
 } as const;
 export type MessageKind = keyof typeof MESSAGE_KINDS;
+
+export const FAQS = [
+  { q: 'Who can join YARN?', a: 'Young people, youth led groups and community organisations working on food, farming, land or climate can join. Individuals can volunteer, and groups can apply to become network members through the Get involved page.' },
+  { q: 'Where does YARN work?', a: 'Our office is in Ibadan, Oyo State, and our projects run across Nigeria. Through our member organisations the network reaches young people in 18 countries, mostly in Africa and the Asia Pacific.' },
+  { q: 'How can I support your work?', a: 'You can volunteer, partner with us on a project, fund a programme, or simply share our work. Send us a message through the Get involved page and our team will reply with the next steps.' },
+  { q: 'Can I volunteer if I am not a farmer?', a: 'Yes. We need help with research, communication, photography, events and community outreach as much as with farm work. Tell us what you are good at and we will find the right place for you.' },
+  { q: 'How do I stay updated on your work?', a: 'Subscribe to our newsletter at the bottom of any page, read the blog, and follow YARN on Instagram, LinkedIn and X.' },
+];

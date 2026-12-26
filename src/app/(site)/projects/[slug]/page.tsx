@@ -26,25 +26,25 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const facts = [['Status', p.stage === 'Current' ? 'Current project' : 'Past project'], ['Where', p.location], ['When', p.period], ['Partners', p.partners], ['Target', p.highlight]].filter(([, v]) => v) as [string, string][];
   return (
     <>
-      <section className="bg-paper" data-header-theme="light">
-        <div className="container-x pb-12 pt-8 md:pt-14">
-          <Link href="/projects" className="inline-flex items-center gap-2 text-[0.95rem] text-slate hover:text-ink"><ArrowLeft size={16} /> All projects</Link>
+      <section className="on-dark bg-ink" data-header-theme="dark">
+        <div className="container-x pb-12 pt-40 md:pt-48">
+          <Link href="/projects" className="inline-flex items-center gap-2 text-[0.95rem] text-white/70 hover:text-white"><ArrowLeft size={16} /> All projects</Link>
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
             <div>
-              <p className="flex flex-wrap items-center gap-3 text-[0.95rem] text-slate">
-                <span className={`rounded-full px-3 py-1 font-semibold ${p.stage === 'Current' ? 'bg-leaf-soft text-leaf' : 'bg-paper-2 text-slate'}`}>{p.stage === 'Current' ? 'Current project' : 'Past project'}</span>
+              <p className="flex flex-wrap items-center gap-3 text-[0.95rem] text-white/70">
+                <span className={`rounded-full px-3 py-1 font-semibold ${p.stage === 'Current' ? 'bg-brand text-ink' : 'bg-white/15 text-white'}`}>{p.stage === 'Current' ? 'Current project' : 'Past project'}</span>
                 {p.location && <span className="inline-flex items-center gap-1.5"><MapPin size={15} aria-hidden="true" />{p.location}</span>}
               </p>
-              <h1 className="mt-5 text-h1">{p.title}</h1>
-              {p.tagline && <p className="mt-5 text-lead text-slate">{p.tagline}</p>}
+              <h1 className="mt-5 text-h1 text-white">{p.title}</h1>
+              {p.tagline && <p className="mt-5 text-lead text-white/75">{p.tagline}</p>}
             </div>
           </div>
-          <div className="relative mt-10 aspect-[21/9] overflow-hidden rounded-[var(--radius-xl)] bg-paper-2">
+          <div className="relative mt-10 aspect-[21/9] overflow-hidden rounded-[var(--radius-xl)] bg-ink-2">
             <Image src={p.coverImage ? mediaUrl(p.coverImage) : '/images/photos/local-action.jpg'} alt="" fill priority sizes="100vw" className="object-cover" />
           </div>
         </div>
       </section>
-      <section className="section-y-sm bg-card" data-header-theme="light">
+      <section className="section-y-sm bg-white" data-header-theme="light">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-20">
           <div className="max-w-[42rem]">
             <p className="text-lead font-medium text-ink">{p.summary}</p>

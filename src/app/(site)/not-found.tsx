@@ -2,7 +2,7 @@ import { ButtonLink } from '@/components/ui/Button';
 
 export default function NotFound() {
   return (
-    <section className="grid min-h-[80vh] place-items-center bg-paper px-6 text-center" data-header-theme="light">
+    <section className="on-dark grid min-h-[80vh] place-items-center bg-ink px-6 pt-28 text-center" data-header-theme="dark">
       <div>
         <p className="font-semibold text-leaf">Page not found</p>
         <h1 className="mt-4 text-h2">This page has not sprouted</h1>
