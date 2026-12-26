@@ -17,6 +17,7 @@ const config: NextConfig = {
   },
   serverExternalPackages: ['pg', 'bcryptjs', 'nodemailer', 'sharp'],
   experimental: { serverActions: { bodySizeLimit: '4.5mb' } },
+  outputFileTracingIncludes: { '/api/setup': ['./db/seed.sql'] },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
