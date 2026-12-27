@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd, breadcrumbLd } from './JsonLd';
+import { Reveal } from '../motion/Reveal';
 
 type Props = {
   kicker?: string;
@@ -29,21 +30,21 @@ export function PageHero({ kicker, title, intro, crumbs, image, imageAlt = '', c
           </ol>
         </nav>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
-          <div>
+          <Reveal>
             {kicker && <p className="kicker">{kicker}</p>}
             <h1 className={`${kicker ? 'mt-4' : ''} max-w-4xl text-h1`}>{title}</h1>
-          </div>
+          </Reveal>
           {(intro || children) && (
-            <div className="lg:pb-2">
+            <Reveal delay={150} className="lg:pb-2">
               {intro && <div className="max-w-xl text-lead">{intro}</div>}
               {children}
-            </div>
+            </Reveal>
           )}
         </div>
         {image && (
-          <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-[var(--radius-xl)] bg-paper-2 md:mt-16 md:aspect-[21/8]">
-            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1440px) 1300px, 100vw" className="object-cover" />
-          </div>
+          <Reveal delay={250} className="relative mt-12 aspect-[16/9] overflow-hidden rounded-[28px] bg-paper-2 md:mt-16 md:aspect-[21/8]">
+            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1440px) 1300px, 100vw" className="kenburns object-cover" />
+          </Reveal>
         )}
       </div>
       <JsonLd data={breadcrumbLd(all)} />

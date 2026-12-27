@@ -20,13 +20,17 @@
   --color-brand: #4da535;
   --color-brand-2: #5cb843;
   --color-brand-deep: #2f7d22;
-  --color-brand-soft: #e6e1d3;
+  --color-brand-soft: #e3f0d8;
   /* Ink and dark surfaces */
-  --color-ink: #1a1a17;
-  --color-ink-2: #23231f;
-  --color-night: #141412;
-  --color-navy: #1a1a17;
-  --color-navy-3: #33332d;
+  --color-ink: #102218;
+  --color-ink-2: #173322;
+  --color-night: #0e2a19;
+  --color-forest: #134a2a;
+  --color-sun: #f6c445;
+  --color-sun-2: #ffd666;
+  --color-mint: #eaf5e1;
+  --color-navy: #102218;
+  --color-navy-3: #1f4a31;
   --color-indigo: #1a1a17;
   --color-indigo-soft: #e6e1d3;
   --color-emerald: #2f7d22;
@@ -37,14 +41,14 @@
   --color-signal-2: #5cb843;
   --color-maize: #4da535;
   /* Stone surfaces */
-  --color-paper: #f1eee7;
-  --color-paper-2: #e6e1d3;
-  --color-sand: #e6e1d3;
-  --color-stone: #d9d4c7;
+  --color-paper: #f5f9f0;
+  --color-paper-2: #e3f0d8;
+  --color-sand: #e3f0d8;
+  --color-stone: #cfe3c0;
   --color-card: #ffffff;
-  --color-mist: #9c988d;
-  --color-slate: #66635b;
-  --color-rule: rgb(26 26 23 / 0.12);
+  --color-mist: #8fa395;
+  --color-slate: #4f6357;
+  --color-rule: rgb(16 34 24 / 0.12);
   --color-rule-dark: rgb(241 238 231 / 0.14);
   --color-soil: #7a4f33;
   --color-up: #2f7d22;
@@ -107,9 +111,9 @@
   .adire-faint { position: relative; }
 
   /* Small label: a green square and a short line of text */
-  .kicker { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; font-weight: 500; color: var(--color-slate); }
-  .kicker::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 2px; background: var(--color-brand); }
-  .on-dark .kicker, .kicker-dark { color: rgb(241 238 231 / 0.7); }
+  .kicker { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.92rem; font-weight: 600; color: var(--color-brand-deep); }
+  .kicker::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 2px; background: var(--color-sun); }
+  .on-dark .kicker, .kicker-dark { color: var(--color-sun); }
   .pill-note { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.75rem 0.3rem 0.35rem; border-radius: 999px; background: rgb(241 238 231 / 0.16); color: var(--color-paper); font-size: 0.85rem; font-weight: 500; backdrop-filter: blur(8px); }
   .pill-note > span:first-child { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 6px; background: var(--color-brand); color: var(--color-ink); }
   .tag { display: inline-flex; align-items: center; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid rgb(26 26 23 / 0.25); font-size: 0.78rem; font-weight: 500; color: var(--color-ink); }
@@ -197,3 +201,24 @@
 
 @keyframes voice-fill { from { width: 0; } to { width: 100%; } }
 .voice-fill { animation: voice-fill 8s linear both; }
+
+/* Motion: reveal on scroll, slow zoom for the hero slides, photo strips */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+.no-js .reveal { opacity: 1; transform: none; }
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.16); } }
+.kenburns { animation: kenburns 9s ease-out both; }
+@keyframes strip-left { to { transform: translateX(-50%); } }
+@keyframes strip-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.strip { display: flex; width: max-content; gap: 1rem; }
+.strip-left { animation: strip-left 70s linear infinite; }
+.strip-right { animation: strip-right 70s linear infinite; }
+.strip:hover { animation-play-state: paused; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+.btn-sun { background: var(--color-sun); color: var(--color-ink); }
+.btn-sun:hover { background: var(--color-sun-2); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .kenburns, .strip-left, .strip-right, .floaty, .marquee { animation: none !important; }
+}

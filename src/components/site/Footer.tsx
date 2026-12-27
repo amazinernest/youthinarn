@@ -38,7 +38,7 @@ export function Footer({ s }: { s: Settings }) {
         </div>
       </div>
       <div className="container-x" aria-hidden="true">
-        <p className="select-none font-display text-[clamp(7rem,33vw,33rem)] font-medium leading-[0.78] tracking-[-0.06em] text-brand-deep/75">YARN</p>
+        <p className="select-none font-display text-[clamp(7rem,33vw,33rem)] font-medium leading-[0.78] tracking-[-0.06em] text-brand">YARN</p>
       </div>
       <div className="container-x flex flex-col gap-3 py-8 text-[0.85rem] text-paper/50 md:flex-row md:items-center md:justify-between">
         <p>Copyright © {year} | YARN – Youth in Agroecology and Restoration Network</p>

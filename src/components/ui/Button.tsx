@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ComponentProps, ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
 
-type Variant = 'ink' | 'signal' | 'light' | 'white' | 'ghost-dark';
+type Variant = 'ink' | 'signal' | 'light' | 'white' | 'ghost-dark' | 'sun';
 type Common = { variant?: Variant; size?: 'md' | 'sm'; icon?: ReactNode; arrow?: boolean; children: ReactNode; className?: string };
 
 const cls = (v: Variant, s: 'md' | 'sm', extra = '') => `btn btn-${v} ${s === 'sm' ? 'btn-sm' : ''} ${extra}`;
