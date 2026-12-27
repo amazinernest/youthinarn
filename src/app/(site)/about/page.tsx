@@ -1,31 +1,27 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/site/PageHero';
-import { CHANGE, MISSION, SDGS, THEORY_OF_CHANGE, VISION } from '@/lib/content/site';
-import { getSettings, getTeam } from '@/lib/queries';
+import { Voices } from '@/components/home/Voices';
+import { CHANGE, MISSION, OLD, STRATEGIES, THEORY_OF_CHANGE, VISION } from '@/lib/content/site';
+import { getPartners, getTestimonials } from '@/lib/queries';
 import { mediaUrl } from '@/lib/media';
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: 'About us', description: 'Who YARN is: a network of young people, farmers, scientists and activists working for agroecology and landscape restoration.', alternates: { canonical: '/about' } };
+export const metadata: Metadata = { title: 'About', description: OLD.whoWeAre.split('. ')[0] + '.', alternates: { canonical: '/about' } };
 
 export default async function About() {
-  const [s, team] = await Promise.all([getSettings(), getTeam()]);
+  const [testimonials, partners] = await Promise.all([getTestimonials(), getPartners()]);
+  const logos = partners.filter((p) => p.logo);
   return (
     <>
-      <PageHero kicker="About YARN" crumbs={[{ name: 'About', path: '/about' }]} image="/images/photos/training.jpg" imageAlt="Farmers and young people at a training under the trees"
-        title="Growing with heart and earth"
-        intro="We are a network of youth and youth led groups, farmers, scientists and activists from the Global South, working for healthy food, healthy soil and a stable climate." />
+      <PageHero crumbs={[{ name: 'About', path: '/about' }]} image="/images/photos/training.jpg" imageAlt="Farmers and young people at a training under the trees" title="About" />
 
-      <section className="section-y bg-card" data-header-theme="light">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <h2 className="text-h2">A youth movement for food that heals the land.</h2>
-          <div className="grid gap-5 text-lead text-slate">
-            <p>YARN started in Ibadan, Nigeria, with a simple belief: young people should not only inherit the food system, they should help design it. Today the network brings together more than {s.statGroups} youth groups in {s.statCountries} countries, mostly in Africa and the Asia Pacific.</p>
-            <p>Together we work on agroecology, the right to healthy food, soil health and indigenous seed, and on bringing food and farming in line with the global goals on climate, biodiversity and sustainable development.</p>
-            <p>We train young farmers, run local projects, carry out research, and take the voices of smallholder farmers, especially women and youth, into policy debates at home and abroad.</p>
-          </div>
+      <section className="section-y bg-white" data-header-theme="light">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <h2 className="text-h2">Who we are</h2>
+          <p className="text-lead">{OLD.whoWeAre}</p>
         </div>
         <div className="container-x mt-16 grid gap-4 md:grid-cols-[1.5fr_1fr]">
           <div className="media-frame aspect-[16/10]"><Image src="/images/photos/local-action.jpg" alt="Farmers and trainers at a YARN field session" fill sizes="(min-width:768px) 58vw, 92vw" /></div>
@@ -33,54 +29,84 @@ export default async function About() {
         </div>
       </section>
 
-      <section className="on-dark adire section-y" data-header-theme="dark">
+      <section className="on-dark section-y bg-night" data-header-theme="dark">
         <div className="container-x">
-          <h2 className="max-w-2xl text-h2 text-white">What guides us</h2>
-          <dl className="mt-12 grid gap-4 md:grid-cols-3">
-            {[{ t: 'Our vision', d: VISION }, { t: 'Our mission', d: MISSION }, { t: 'The change we seek', d: CHANGE }].map((x) => (
-              <div key={x.t} className="rounded-[var(--radius-lg)] bg-ink/85 p-8 backdrop-blur-sm">
-                <dt className="text-h3 text-maize">{x.t}</dt>
-                <dd className="mt-4 text-[1.08rem] leading-relaxed text-white/85">{x.d}</dd>
+          <dl className="grid gap-4 md:grid-cols-3">
+            {[{ t: 'Our Vision', d: VISION }, { t: 'Our Mission', d: MISSION }, { t: 'The Change we seek', d: CHANGE }].map((x) => (
+              <div key={x.t} className="rounded-[16px] bg-paper/[0.06] p-8 ring-1 ring-paper/10">
+                <dt className="font-display text-[1.5rem] font-semibold text-paper">{x.t}</dt>
+                <dd className="mt-4 leading-relaxed text-paper/70">{x.d}</dd>
               </div>
             ))}
           </dl>
-          <ul className="mt-10 flex flex-wrap items-center gap-2" aria-label="Sustainable Development Goals we work towards">
-            {SDGS.map((g) => <li key={g.n} className="inline-flex items-center gap-2 rounded-full bg-ink/85 py-1.5 pl-1.5 pr-4 text-white"><span className="num grid h-7 w-7 place-items-center rounded-full bg-maize text-[0.8rem] font-semibold text-ink">{g.n}</span>{g.label}</li>)}
-          </ul>
         </div>
       </section>
 
-      <section id="theory-of-change" className="section-y bg-paper" data-header-theme="light">
+      <section className="section-y bg-paper" data-header-theme="light">
         <div className="container-x">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-end lg:gap-16">
             <div>
-              <p className="kicker">Theory of change</p>
-              <h2 className="mt-3 text-h2">How our work adds up to lasting change</h2>
+              <p className="kicker">Our Process</p>
+              <h2 className="mt-4 text-h2">Our Strategies</h2>
             </div>
-            <p className="text-lead text-slate">We work through inclusive, community led strategies that give young people power, strengthen local food systems and spread sustainable farming. Each step below builds on the one before it.</p>
+            <p className="text-lead">{OLD.strategiesAbout}</p>
           </div>
-          <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {THEORY_OF_CHANGE.map((x, i) => (
-              <li key={x.title} className="relative rounded-[var(--radius-lg)] bg-card p-7 ring-1 ring-rule">
-                <span className="num grid h-10 w-10 place-items-center rounded-full bg-navy font-semibold text-white">{i + 1}</span>
-                <h3 className="mt-6 text-[1.3rem] font-semibold tracking-[-0.015em]">{x.title}</h3>
-                <p className="mt-3 text-slate">{x.text}</p>
+          <ol className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {STRATEGIES.map((st, i) => (
+              <li key={st.title} className="rounded-[16px] bg-white p-7 ring-1 ring-rule">
+                <span className="tag">{i + 1}</span>
+                <h3 className="mt-10 font-sans text-[1.2rem] font-semibold">{st.title}</h3>
+                <p className="mt-2">{st.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {team.length > 0 && (
-        <section className="section-y-sm border-t border-rule bg-card" data-header-theme="light">
-          <div className="container-x flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-            <div>
-              <h2 className="text-h3">The people who keep the network growing</h2>
-              <div className="mt-6 flex -space-x-3">
-                {team.slice(0, 8).map((m) => m.photo && <span key={m.id} className="relative h-14 w-14 overflow-hidden rounded-full ring-4 ring-card"><Image src={mediaUrl(m.photo)} alt={m.name} fill sizes="56px" className="object-cover" /></span>)}
-              </div>
+      <section id="theory-of-change" className="section-y bg-white" data-header-theme="light">
+        <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <p className="kicker">Theory of Change</p>
+            <h2 className="mt-4 text-h2">What we are set to achieve</h2>
+          </div>
+          <div>
+            <ul className="divide-y divide-rule border-y border-rule">
+              {THEORY_OF_CHANGE.map((x) => (
+                <li key={x.title} className="py-7">
+                  <h3 className="font-sans text-[1.15rem] font-semibold">{x.title}</h3>
+                  <p className="mt-2">{x.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10 text-lead text-ink">{OLD.success}</p>
+          </div>
+        </div>
+      </section>
+
+      {testimonials.length > 0 && (
+        <section className="section-y bg-paper" data-header-theme="light">
+          <div className="container-x">
+            <p className="kicker">Testimonials</p>
+            <h2 className="mt-4 max-w-2xl text-h2">Real stories from youth transforming food systems.</h2>
+            <Voices items={testimonials.slice(0, 3).map((t) => ({ id: t.id, quote: t.quote, name: t.name, role: t.role }))} />
+          </div>
+        </section>
+      )}
+
+      {logos.length > 0 && (
+        <section className="section-y-sm bg-white" data-header-theme="light">
+          <div className="container-x">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <h2 className="text-h2">Partners and Members</h2>
+              <Link href="/partners" className="arrow-link w-fit">YARN Partners <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" /></Link>
             </div>
-            <Link href="/team" className="inline-flex items-center gap-2 font-semibold text-navy hover:underline hover:underline-offset-4">Meet the team <ArrowRight size={18} aria-hidden="true" /></Link>
+            <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+              {logos.map((p) => (
+                <li key={p.id} className="grid h-24 place-items-center rounded-[12px] bg-paper px-4">
+                  <Image src={mediaUrl(p.logo!)} alt={p.name} width={150} height={64} className="max-h-14 w-auto object-contain mix-blend-multiply" />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

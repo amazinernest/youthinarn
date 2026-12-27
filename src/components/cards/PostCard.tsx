@@ -15,7 +15,7 @@ export function PostCard({ p, priority }: { p: Post; priority?: boolean }) {
         <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0">{p.title}</Link>
       </h3>
       <p className="mt-2 line-clamp-3 text-slate">{p.excerpt}</p>
-      <p className="mt-auto pt-4 text-[0.92rem] text-slate">By {p.authorName}</p>
+      <p className="mt-auto pt-4 text-[0.92rem] text-slate">{p.authorName}</p>
     </article>
   );
 }
