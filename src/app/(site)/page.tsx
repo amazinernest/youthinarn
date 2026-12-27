@@ -47,7 +47,7 @@ export default async function Home() {
     <>
       {/* Hero */}
       <section className="on-dark relative flex min-h-[100svh] flex-col overflow-hidden bg-night" data-header-theme="dark">
-        <Image src={STOCK.hero} alt="A farmer tending young crops in a green field" fill priority sizes="100vw" className="object-cover" />
+        <Image src={STOCK.hero} alt="A farmer tending young crops in a green field" fill priority sizes="100vw" className="-scale-x-100 object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-night/85 via-night/45 to-night/5" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-transparent to-night/30" aria-hidden="true" />
         <div className="container-x relative flex flex-1 flex-col justify-end gap-10 pb-14 pt-40 lg:flex-row lg:items-end lg:justify-between lg:pb-20">
