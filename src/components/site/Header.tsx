@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, X, Menu } from 'lucide-react';
+import { ChevronDown, X, Menu } from 'lucide-react';
 import { Logo } from '../ui/Logo';
 import { ButtonLink } from '../ui/Button';
 import { NAV } from '@/lib/content/site';
@@ -34,15 +34,15 @@ export function Header({ announcement, email, phone }: { announcement?: string; 
   }, [openKey, menu]);
 
   const active = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href.split('#')[0]));
-  const item = (on: boolean) => `rounded-[8px] px-3.5 py-2 transition-colors ${on ? 'bg-paper text-ink' : 'text-ink hover:bg-paper'}`;
+  const item = (on: boolean) => `rounded-[10px] px-3 py-2 transition-colors ${on ? 'bg-mint text-brand-deep' : 'text-ink hover:bg-mint hover:text-brand-deep'}`;
 
   return (
     <>
       {announcement && <p className="relative z-[101] bg-brand px-4 py-2 text-center text-[0.9rem] font-medium text-ink">{announcement}</p>}
-      <header className={`fixed inset-x-0 z-[100] px-3 transition-[top] duration-300 sm:px-5 ${announcement && !scrolled ? 'top-12' : 'top-3 sm:top-4'}`}>
-        <div className={`container-x !px-0`}>
-          <div className={`flex h-[64px] items-center justify-between gap-4 rounded-[12px] bg-white pl-4 pr-2 ring-1 ring-rule transition-shadow duration-300 sm:pr-4 ${scrolled || menu ? 'shadow-[0_10px_30px_-18px_rgb(26_26_23/0.35)]' : ''}`}>
-            <Link href="/" className="py-2" aria-label="YARN, home"><Logo /></Link>
+      <header className={`fixed inset-x-0 z-[100] transition-[top] duration-300 ${announcement && !scrolled ? 'top-12' : 'top-3 sm:top-4'}`}>
+        <div className="container-x">
+          <div className={`flex h-[68px] items-center justify-between gap-4 rounded-[16px] bg-white/95 pl-4 pr-2.5 shadow-[0_12px_32px_-20px_rgb(16_34_24/0.45)] ring-1 ring-rule backdrop-blur transition-shadow duration-300 ${scrolled || menu ? 'shadow-[0_14px_36px_-16px_rgb(16_34_24/0.45)]' : ''}`}>
+            <Link href="/" className="py-2" aria-label="YARN, home"><Logo full /></Link>
 
             <nav aria-label="Primary" className="hidden lg:block">
               <ul ref={navRef} className="flex items-center gap-0.5 text-[0.95rem] font-medium">
@@ -74,8 +74,8 @@ export function Header({ announcement, email, phone }: { announcement?: string; 
             </nav>
 
             <div className="flex items-center gap-2">
-              <Link href="/get-involved" className="arrow-link hidden text-[0.95rem] sm:inline-flex">Get Involved <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" /></Link>
-              <button type="button" className="grid h-11 w-11 place-items-center rounded-[8px] bg-paper text-ink lg:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu((m) => !m)}>
+              <ButtonLink href="/get-involved" variant="sun" size="sm" className="hidden sm:inline-flex">Get Involved</ButtonLink>
+              <button type="button" className="grid h-11 w-11 place-items-center rounded-[10px] bg-mint text-ink lg:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} aria-controls="mobile-menu" onClick={() => setMenu((m) => !m)}>
                 {menu ? <X size={20} /> : <Menu size={20} />}
               </button>
             </div>
@@ -95,7 +95,7 @@ export function Header({ announcement, email, phone }: { announcement?: string; 
                   </li>
                 ))}
               </ul>
-              <ButtonLink href="/get-involved" variant="signal" className="mt-5 w-full">Get Involved</ButtonLink>
+              <ButtonLink href="/get-involved" variant="sun" className="mt-5 w-full">Get Involved</ButtonLink>
               <p className="mt-5 text-sm text-slate"><a href={`mailto:${email}`}>{email}</a><br /><span className="num">{phone}</span></p>
             </nav>
           </div>

@@ -85,7 +85,7 @@
 }
 
 @layer base {
-  :root { color-scheme: light; --header-h: 96px; --gutter: clamp(1.25rem, 4vw, 4.5rem); }
+  :root { color-scheme: light; --header-h: 96px; --gutter: clamp(1.25rem, 4vw, 2rem); }
   html { -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-padding-top: 110px; scroll-behavior: smooth; }
   body { @apply bg-paper text-slate font-sans; overflow-x: clip; font-size: 1rem; line-height: 1.6; font-weight: 400; }
   ::selection { background: var(--color-brand); color: var(--color-ink); }
@@ -100,7 +100,7 @@
 }
 
 @layer components {
-  .container-x { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .container-x { width: 100%; max-width: calc(1300px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
   .container-narrow { width: 100%; max-width: 46rem; margin-inline: auto; padding-inline: var(--gutter); }
   .section-y { padding-block: clamp(4.5rem, 9vw, 8rem); }
   .section-y-sm { padding-block: clamp(3rem, 6vw, 5rem); }
@@ -206,8 +206,8 @@
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
 .reveal.is-in { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
-@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.16); } }
-.kenburns { animation: kenburns 9s ease-out both; }
+@keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+.kenburns { animation: kenburns 9s ease-out both; will-change: transform; }
 @keyframes strip-left { to { transform: translateX(-50%); } }
 @keyframes strip-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .strip { display: flex; width: max-content; gap: 1rem; }

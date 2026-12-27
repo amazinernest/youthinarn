@@ -8,14 +8,16 @@ type Slide = { src: string; alt: string; flip?: boolean };
 /** Full screen photographs that cross fade with a slow zoom. */
 export function HeroSlides({ slides }: { slides: Slide[] }) {
   const [i, setI] = useState(0);
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0]));
+  useEffect(() => { setSeen((old) => (old.has(i) && old.has((i + 1) % slides.length) ? old : new Set([...old, i, (i + 1) % slides.length]))); }, [i, slides.length]);
   useEffect(() => {
     if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setI((n) => (n + 1) % slides.length), 6500);
+    const t = setInterval(() => setI((n) => (n + 1) % slides.length), 7000);
     return () => clearInterval(t);
   }, [slides.length]);
   return (
     <>
-      {slides.map((s, n) => (
+      {slides.map((s, n) => !seen.has(n) ? null : (
         <div key={s.src} className={`absolute inset-0 transition-opacity duration-[1600ms] ${n === i ? 'opacity-100' : 'opacity-0'}`} aria-hidden={n !== i}>
           <div className={`absolute inset-0 ${n === i ? 'kenburns' : ''}`}>
             <Image src={s.src} alt={s.alt} fill priority={n === 0} sizes="100vw" className={`object-cover ${s.flip ? '-scale-x-100' : ''}`} />

@@ -43,7 +43,7 @@ export function PageHero({ kicker, title, intro, crumbs, image, imageAlt = '', c
         </div>
         {image && (
           <Reveal delay={250} className="relative mt-12 aspect-[16/9] overflow-hidden rounded-[28px] bg-paper-2 md:mt-16 md:aspect-[21/8]">
-            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1440px) 1300px, 100vw" className="kenburns object-cover" />
+            <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1440px) 1300px, 100vw" className="object-cover" />
           </Reveal>
         )}
       </div>

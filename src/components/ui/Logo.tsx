@@ -11,7 +11,7 @@ export function Logo({ tone = 'dark', className = '', full = false }: Props) {
       </span>
       <span className="flex flex-col leading-none">
         <span className={`font-display text-[1.3rem] font-semibold tracking-[-0.02em] ${tone === 'light' ? 'text-paper' : 'text-ink'}`}>YARN</span>
-        {full && <span className={`mt-1 text-[0.68rem] ${tone === 'light' ? 'text-paper/60' : 'text-slate'}`}>Youth in Agroecology and Restoration Network</span>}
+        {full && <span className={`mt-1 hidden text-[0.66rem] leading-tight xl:block ${tone === 'light' ? 'text-paper/60' : 'text-slate'}`}>Youth in Agroecology and Restoration Network</span>}
       </span>
     </span>
   );

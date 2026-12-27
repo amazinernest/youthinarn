@@ -25,8 +25,8 @@ export default async function Home() {
   const words = s.heroTitle.trim().split(' ');
   const cut = Math.max(1, words.length - 2);
   const photos = gallery.filter((g) => g.image);
-  const rowA = photos.filter((_, i) => i % 2 === 0).slice(0, 12);
-  const rowB = photos.filter((_, i) => i % 2 === 1).slice(0, 12);
+  const rowA = photos.filter((_, i) => i % 2 === 0).slice(0, 8);
+  const rowB = photos.filter((_, i) => i % 2 === 1).slice(0, 8);
   const stats = [
     { v: s.statGroups, k: 'youth groups' },
     { v: s.statCountries, k: 'countries' },
@@ -84,8 +84,6 @@ export default async function Home() {
 
       {/* Vision */}
       <section className="section-y relative overflow-hidden bg-paper" data-header-theme="light">
-        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-sun/25 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
         <div className="container-x relative text-center">
           <Reveal as="p" className="kicker">Our Vision</Reveal>
           <Reveal as="p" delay={100} className="mx-auto mt-8 max-w-6xl font-display text-statement font-semibold text-ink">
@@ -127,7 +125,7 @@ export default async function Home() {
 
       {/* Figures */}
       <section className="on-dark relative overflow-hidden bg-brand-deep py-16" data-header-theme="dark">
-        <div className="pointer-events-none absolute inset-0 opacity-25 [background:radial-gradient(circle_at_15%_20%,#f6c445_0,transparent_40%),radial-gradient(circle_at_85%_80%,#4da535_0,transparent_45%)]" aria-hidden="true" />
+        
         <dl className="container-x relative grid grid-cols-2 gap-y-10 lg:grid-cols-4">
           {stats.map((x, i) => (
             <Reveal key={x.k} delay={i * 100} className={`flex flex-col-reverse px-2 text-center ${i ? 'lg:border-l lg:border-paper/20' : ''}`}>
@@ -155,7 +153,7 @@ export default async function Home() {
             {STRATEGIES.map((st, i) => {
               const Icon = STRATEGY_ICONS[i];
               return (
-                <Reveal as="li" key={st.title} delay={i * 90} className="group relative h-[30rem] w-[82vw] shrink-0 snap-start overflow-hidden rounded-[24px] sm:w-[23rem]">
+                <li key={st.title} className="group relative h-[30rem] w-[82vw] shrink-0 snap-start overflow-hidden rounded-[24px] sm:w-[23rem]">
                   <Image src={st.image} alt="" fill sizes="368px" className="object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
                   <div className="absolute inset-0 bg-gradient-to-t from-night via-night/60 to-night/0 transition-colors duration-500 group-hover:via-night/80" aria-hidden="true" />
                   <div className="absolute inset-x-0 bottom-0 p-6">
@@ -163,7 +161,7 @@ export default async function Home() {
                     <h3 className="mt-4 font-sans text-[1.25rem] font-semibold leading-snug text-paper">{st.title}</h3>
                     <p className="mt-2 line-clamp-3 text-[0.92rem] leading-relaxed text-paper/75 group-hover:line-clamp-none">{st.text}</p>
                   </div>
-                </Reveal>
+                </li>
               );
             })}
           </ul>
@@ -179,8 +177,8 @@ export default async function Home() {
           </div>
           <div className="container-x mt-12">
             <ul className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] pb-4">
-              {ordered.map((p, i) => (
-                <Reveal as="li" key={p.id} delay={Math.min(i, 4) * 90} className="group relative w-[80vw] shrink-0 snap-start overflow-hidden rounded-[24px] bg-white shadow-card sm:w-[24rem]">
+              {ordered.map((p) => (
+                <li key={p.id} className="group relative w-[80vw] shrink-0 snap-start overflow-hidden rounded-[24px] bg-white shadow-card sm:w-[24rem]">
                   <div className="relative aspect-[4/3] overflow-hidden bg-stone">
                     {p.coverImage && <Image src={mediaUrl(p.coverImage)} alt="" fill sizes="384px" className="object-cover transition-transform duration-700 group-hover:scale-110" />}
                   </div>
@@ -189,7 +187,7 @@ export default async function Home() {
                     <p className="mt-2 line-clamp-3 text-[0.93rem]">{p.summary}</p>
                     <p className="mt-5 inline-flex items-center gap-2 text-[0.92rem] font-semibold text-brand-deep">Learn More <ArrowRight size={15} strokeWidth={2} className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></p>
                   </div>
-                </Reveal>
+                </li>
               ))}
             </ul>
           </div>
@@ -209,7 +207,7 @@ export default async function Home() {
                 <ul className={`strip ${r ? 'strip-right' : 'strip-left'}`}>
                   {[...row, ...row].map((g, i) => (
                     <li key={`${g.id}-${i}`} aria-hidden={i >= row.length} className="relative h-48 w-72 shrink-0 overflow-hidden rounded-[18px] sm:h-60 sm:w-[22rem]">
-                      <Image src={mediaUrl(g.image)} alt={i < row.length ? (g.caption ?? '') : ''} fill sizes="352px" className="object-cover transition-transform duration-700 hover:scale-110" />
+                      <Image src={mediaUrl(g.image)} alt={i < row.length ? (g.caption ?? '') : ''} fill sizes="(min-width:640px) 352px, 288px" quality={60} className="object-cover" />
                     </li>
                   ))}
                 </ul>
@@ -246,7 +244,6 @@ export default async function Home() {
       {/* Testimonials */}
       {testimonials.length > 0 && (
         <section className="section-y relative overflow-hidden bg-mint" data-header-theme="light">
-          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-sun/30 blur-3xl" aria-hidden="true" />
           <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-center lg:gap-16">
             <Reveal className="relative hidden aspect-[4/5] overflow-hidden rounded-[28px] lg:block">
               <Image src={STOCK.grain} alt="" fill sizes="35vw" className="object-cover" />
@@ -302,7 +299,6 @@ export default async function Home() {
         <div className="container-x">
           <Reveal className="relative grid overflow-hidden rounded-[28px] bg-forest lg:grid-cols-2">
             <div className="on-dark relative flex flex-col justify-center px-7 py-14 md:px-14 md:py-20">
-              <div className="pointer-events-none absolute -left-16 -top-16 h-64 w-64 rounded-full bg-sun/20 blur-3xl" aria-hidden="true" />
               <p className="kicker relative">Get Involved</p>
               <h2 className="relative mt-4 max-w-md text-h2">Be Part of the Change</h2>
               <p className="relative mt-6 max-w-md text-paper/80">{OLD.getInvolved}</p>
@@ -312,7 +308,7 @@ export default async function Home() {
               </div>
             </div>
             <div className="relative min-h-80 overflow-hidden">
-              <Image src={STOCK.planting} alt="A woman planting seedlings" fill sizes="(min-width:1024px) 45vw, 100vw" className="kenburns object-cover" />
+              <Image src={STOCK.planting} alt="A woman planting seedlings" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
             </div>
           </Reveal>
         </div>
